@@ -1,0 +1,19 @@
+{
+  "name": "util-lib",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "util-lib/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/util-lib",
+        "main": "util-lib/src/index.ts",
+        "tsConfig": "util-lib/tsconfig.lib.json",
+        "assets": ["util-lib/*.md"]
+      }
+    }
+  }
+}

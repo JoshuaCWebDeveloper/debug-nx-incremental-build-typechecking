@@ -17,6 +17,30 @@ $ npx create-nx-workspace@latest
 ✔ Would you like remote caching to make your build faster? · skip
 ```
 
+```
+$ npx nx g @nx/js:library util-lib
+
+ NX  Generating @nx/js:library
+
+✔ Which bundler would you like to use to build the library? Choose 'none' to skip build setup. · tsc
+✔ Which linter would you like to use? · eslint
+✔ Which unit test runner would you like to use? · none
+```
+
+Update `packages/util-lib/src/lib/util-lib.ts`:
+
+```js
+export function utilLib(arg1): string {
+  return arg1 ? arg1 : 'util-lib';
+}
+```
+
+Disable `noImplicitAny` in `packages/util-lib/tsconfig.json`:
+
+```json
+"noImplicitAny": false
+```
+
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
