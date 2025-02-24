@@ -27,7 +27,7 @@ $ npx nx g @nx/js:library util-lib
 ✔ Which unit test runner would you like to use? · none
 ```
 
-Update `packages/util-lib/src/lib/util-lib.ts`:
+Update `util-lib/src/lib/util-lib.ts`:
 
 ```js
 export function utilLib(arg1): string {
@@ -39,6 +39,38 @@ Disable `noImplicitAny` in `packages/util-lib/tsconfig.json`:
 
 ```json
 "noImplicitAny": false
+```
+
+```
+$ npx nx g @nx/node:application webpack-app --bundler webpack
+
+ NX  Generating @nx/node:application
+
+✔ Which linter would you like to use? · eslint
+✔ Which unit test runner would you like to use? · none
+✔ Which end-to-end test runner would you like to use? · none
+✔ Which framework do you want to use? · none
+```
+
+Add ajv@8 dependency to package.json and run `npm install`:
+
+```json
+"ajv": "^8.12.0",
+```
+
+Update `webpack-app/src/main.ts`:
+
+```js
+import { utilLib } from '@debug-nx-incremental-build-typechecking/util-lib';
+
+console.log('Hello World');
+console.log(utilLib('Hello Lib'));
+```
+
+Update `webpack-app/tsconfig.json`:
+
+```json
+"strict": true
 ```
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
